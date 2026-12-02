@@ -23,16 +23,16 @@ const HERO_SURPRISE_SIZES = "(max-width: 760px) 86vw, 560px";
 const HERO_SURPRISE_CHANCE = 0.067;
 
 const BRAINCELLS_TOP = {
-  month: "November",
+  month: "December",
   highest: {
     title: "Highest braincells",
-    username: "drahnx",
-    braincells: 9990
+    username: "BeptoVT",
+    braincells: 9191
   },
   lowest: {
     title: "Lowest braincells",
-    username: "ParpleRS",
-    braincells: 33
+    username: "speedgamer_456",
+    braincells: 642
   }
 };
 
