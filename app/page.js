@@ -26,8 +26,8 @@ const BRAINCELLS_TOP = {
   month: "December",
   highest: {
     title: "Highest braincells",
-    username: "emugoofy",
-    braincells: 9991
+    username: "Leoy",
+    braincells: 9995
   },
   lowest: {
     title: "Lowest braincells",
