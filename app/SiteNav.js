@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SHOW_BRAINATHON } from "./config";
 
 // Texto dorado de la navbar: cambiá "label" para mostrar otro texto
+// (para ocultarlo, junto con su página: SHOW_BRAINATHON en app/config.js)
 const GOLD_LINK = {
   label: "Brain-a-thon",
   href: "/goals"
@@ -57,12 +59,14 @@ export default function SiteNav() {
           Home
         </Link>
 
-    <Link
-          className={`${getLinkClassName(isGoldLink)} site-nav-link-gold`}
-          href={GOLD_LINK.href}
-        >
-          {GOLD_LINK.label}
-        </Link>
+        {SHOW_BRAINATHON ? (
+          <Link
+            className={`${getLinkClassName(isGoldLink)} site-nav-link-gold`}
+            href={GOLD_LINK.href}
+          >
+            {GOLD_LINK.label}
+          </Link>
+        ) : null}
     
         <Link className={getLinkClassName(isArtGallery)} href="/fanart">
           Art Gallery

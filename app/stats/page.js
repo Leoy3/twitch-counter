@@ -51,6 +51,11 @@ function keyToDate(key) {
   return new Date(Date.UTC(year, month - 1, day));
 }
 
+// "2026-11" → "2026"
+function getYear(monthKey) {
+  return monthKey.slice(0, 4);
+}
+
 function formatDuration(seconds) {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.round((seconds % 3600) / 60);
@@ -265,7 +270,18 @@ export default function StatsPage() {
   }, [month]);
 
   const isCurrentMonth = stats ? stats.month === stats.months[0] : true;
-  const monthLabel = stats ? monthName.format(keyToDate(stats.month)) : "";
+
+  // solo se ven los meses del año elegido; los botones de año aparecen recién
+  // cuando hay más de uno (desde enero de 2027: 2026 y 2027)
+  const months = stats ? [...stats.months].reverse() : [];
+  const years = [...new Set(months.map(getYear))];
+  const shownYear = stats ? getYear(stats.month) : "";
+  const yearMonths = months.filter((key) => getYear(key) === shownYear);
+
+  // "October", o "October 2026" cuando es de un año que ya pasó
+  const monthLabel = stats
+    ? `${monthName.format(keyToDate(stats.month))}${shownYear === years.at(-1) ? "" : ` ${shownYear}`}`
+    : "";
   const inMonth = isCurrentMonth ? "this month" : `in ${monthLabel}`;
 
   const numberCards = stats
@@ -298,18 +314,38 @@ export default function StatsPage() {
         <p className="vods-message">Loading stream stats...</p>
       ) : (
         <div className={isLoading ? "stats-content stats-content-loading" : "stats-content"}>
-          <div className="stats-months">
-            {[...stats.months].reverse().map((key) => (
-              <button
-                className={key === stats.month ? "stats-month stats-month-active" : "stats-month"}
-                type="button"
-                key={key}
-                onClick={() => setMonth(key)}
-                aria-pressed={key === stats.month}
-              >
-                {monthName.format(keyToDate(key))}
-              </button>
-            ))}
+          <div className="stats-period">
+            {years.length > 1 ? (
+              <div className="stats-years">
+                {years.map((year) => (
+                  <button
+                    className={year === shownYear ? "stats-year stats-year-active" : "stats-year"}
+                    type="button"
+                    key={year}
+                    // al cambiar de año se abre su último mes
+                    onClick={() => setMonth(months.findLast((key) => getYear(key) === year))}
+                    disabled={year === shownYear}
+                    aria-pressed={year === shownYear}
+                  >
+                    {year}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="stats-months">
+              {yearMonths.map((key) => (
+                <button
+                  className={key === stats.month ? "stats-month stats-month-active" : "stats-month"}
+                  type="button"
+                  key={key}
+                  onClick={() => setMonth(key)}
+                  aria-pressed={key === stats.month}
+                >
+                  {monthName.format(keyToDate(key))}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="stats-numbers">
