@@ -8,6 +8,9 @@ import { getArchiveVods, getChannelCategory, getChannelId, twitchFetch } from ".
 // Los meses y los días se cuentan en la hora de los streams (la misma del contador)
 export const STATS_TIMEZONE = "America/New_York";
 
+// Primer mes que se muestra en Stats (antes de octubre de 2026 no hay categorías registradas)
+const FIRST_MONTH = "2026-10";
+
 // Cuántas categorías se muestran en "Top Categories"
 const TOP_CATEGORIES_COUNT = 5;
 
@@ -32,6 +35,18 @@ export function getPreviousMonthKey(monthKey) {
   const [year, month] = monthKey.split("-").map(Number);
 
   return month === 1 ? `${year - 1}-12` : `${year}-${String(month - 1).padStart(2, "0")}`;
+}
+
+// Todos los meses para elegir en Stats, del actual hasta FIRST_MONTH.
+// Los meses y los años nuevos se suman solos
+export function getAvailableMonths(currentMonth) {
+  const months = [currentMonth];
+
+  while (months.at(-1) > FIRST_MONTH) {
+    months.push(getPreviousMonthKey(months.at(-1)));
+  }
+
+  return months;
 }
 
 // "5h57m30s" → segundos
@@ -379,7 +394,7 @@ export function buildMonthStats({ vods, categoryStreams = [], live = null, month
 
   return {
     month,
-    months: [currentMonth, getPreviousMonthKey(currentMonth)],
+    months: getAvailableMonths(currentMonth),
     today: getDayKey(new Date(now)),
     monthSeconds: streams.reduce((total, stream) => total + stream.seconds, 0),
     streamCount: streams.length,

@@ -1375,7 +1375,55 @@ h1 {
   gap: 22px;
 }
 
-/* pestañas de mes: el anterior y el actual */
+/* elegir año (cuando hay más de uno) y mes */
+.stats-period {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.stats-years {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 2px solid var(--pink-200);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.stats-year {
+  min-height: 38px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-display), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.stats-year:hover {
+  color: var(--rose);
+}
+
+.stats-year:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+.stats-year-active,
+.stats-year-active:hover {
+  background: var(--pink-100);
+  color: var(--rose);
+  cursor: default;
+}
+
+/* los meses del año elegido */
 .stats-months {
   display: flex;
   justify-content: center;
@@ -2285,6 +2333,16 @@ h1 {
   /* en celular: el tiempo total ocupa todo el ancho y las otras dos van abajo */
   .stats-numbers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-months {
+    gap: 8px;
+  }
+
+  .stats-month {
+    min-height: 36px;
+    padding: 0 15px;
+    font-size: 14px;
   }
 
   .stats-number-card:first-child {
