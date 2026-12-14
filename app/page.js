@@ -31,8 +31,8 @@ const BRAINCELLS_TOP = {
   },
   lowest: {
     title: "Lowest braincells",
-    username: "speedgamer_456",
-    braincells: 122
+    username: "bobabullets",
+    braincells: 94
   }
 };
 
